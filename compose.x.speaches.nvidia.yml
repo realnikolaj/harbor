@@ -1,6 +1,6 @@
 services:
   speaches:
-    image: ghcr.io/speaches-ai/speaches:${HARBOR_SPEACHES_VERSION}-cuda
+    image: ghcr.io/speaches-ai/speaches:${HARBOR_SPEACHES_VERSION}-cuda-12.4.1
     # Alternative to image - build in place
     # However, service's Dockerfile only compatible with ubuntu24.04, so
     # you won't be able to use significantly older CUDA versions
