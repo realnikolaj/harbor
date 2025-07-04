@@ -14,7 +14,7 @@ services:
       - ${HARBOR_VLLM_CACHE}:/home/ubuntu/.cache/vllm
       # Temporary override, remove
       # when support for Kokoro v1.0 is added
-      - ./speaches/hf_utils.py:/home/ubuntu/speaches/speaches/hf_utils.py
-      - ./speaches/kokoro_utils.py:/home/ubuntu/speaches/speaches/kokoro_utils.py
+      # - ./speaches/hf_utils.py:/home/ubuntu/speaches/speaches/hf_utils.py
+      # - ./speaches/kokoro_utils.py:/home/ubuntu/speaches/speaches/kokoro_utils.py
     networks:
       - harbor-network
