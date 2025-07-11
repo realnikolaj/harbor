@@ -6,6 +6,6 @@
 	  "api_keys": [
 		  "ollama"
 	  ],
-	  "enabled": true
+	  "enabled": false
   }
 }
