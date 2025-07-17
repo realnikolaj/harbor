@@ -12,6 +12,7 @@ services:
       - ${HARBOR_HF_CACHE}:/home/ubuntu/.cache/huggingface
       - ${HARBOR_LLAMACPP_CACHE}:/home/ubuntu/.cache/llama.cpp
       - ${HARBOR_VLLM_CACHE}:/home/ubuntu/.cache/vllm
+      - ${HARBOR_HOME_VOLUME}/speaches/model_aliases.json:/home/ubuntu/speaches/model_aliases.json
     networks:
       - harbor-network
 

@@ -1,0 +1,12 @@
+{  
+  "tts-1": "speaches-ai/Kokoro-82M-v1.0-ONNX",  
+  "tts-1-hd": "speaches-ai/Kokoro-82M-v1.0-ONNX-fp16",  
+  "tts-1-hd-int8": "speaches-ai/Kokoro-82M-v1.0-ONNX-int8",  
+  "tts-zh-huayan-low": "speaches-ai/piper-zh_CN-huayan-x_low",  
+  "tts-zh-huayan": "speaches-ai/piper-zh_CN-huayan-medium",  
+  "tts-da-talesyntese": "speaches-ai/piper-da_DK-talesyntese-medium",  
+  "whisper-1": "Systran/faster-distil-whisper-large-v3",  
+  "whisper-hviske": "syvai/faster-hviske-v3-conversation",  
+  "whisper-large-v2": "Systran/faster-whisper-large-v2",  
+  "whisper-small": "Systran/faster-distil-whisper-small.en"  
+}
