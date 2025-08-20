@@ -4,41 +4,35 @@ services:
       - ./.env
       - ./comfyui/override.env
     container_name: ${HARBOR_CONTAINER_PREFIX}.mmartial-comfyui
-    image: mmartial/comfyui-nvidia-docker:${HARBOR_COMFYUI_VERSION} #ubuntu24_12.8 #ghcr.io/ai-dock/comfyui:${HARBOR_COMFYUI_VERSION}
+    image: mmartial/comfyui-nvidia-docker:latest #ghcr.io/ai-dock/comfyui:${HARBOR_COMFYUI_VERSION}
     environment:
-      # Auto-update - should be done with "harbor comfyui version" and
-      # docker image pinning
-      - AUTO_UPDATE=false
-      # Should not establish tunnels by default, "harbor tunnel"
-      # should be used instead
-      - CF_QUICK_TUNNELS=false
-      # Ensure that workspace is synced automatically
-      # - WORKSPACE_SYNC=true
-      - WORKSPACE=/comfy/mnt
-      - BASE_DIRECTORY=/basedir
-      - SECURITY_LEVEL=weak
-      - COMFY_CMDLINE_EXTRA=${HARBOR_COMFYUI_ARGS} 
       # Ports
       - COMFYUI_PORT_HOST=${HARBOR_COMFYUI_HOST_PORT}
 
       # Env settings
       - WANTED_UID=1000
       - WANTED_GID=1000
+      - BASE_DIRECTORY=/basedir
+      - WORKSPACE=/comfy/mnt
+      - SECURITY_LEVEL=weak
       - WEB_ENABLE_AUTH=${HARBOR_COMFYUI_AUTH}
       - WEB_USER=${HARBOR_COMFYUI_USER}
       - WEB_PASSWORD=${HARBOR_COMFYUI_PASSWORD}
       - WEB_TOKEN=${HARBOR_COMFYUI_PASSWORD}
       - HF_TOKEN=${HARBOR_HF_TOKEN}
       - CIVITAI_TOKEN=${HARBOR_CIVITAI_TOKEN}
-      - COMFYUI_ARGS=${HARBOR_COMFYUI_ARGS}
+        # - COMFYUI_ARGS=${HARBOR_COMFYUI_ARGS}
+      - COMFY_CMDLINE_EXTRA=${HARBOR_COMFYUI_ARGS}
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=all
     ports:
       - ${HARBOR_COMFYUI_HOST_PORT}:8188
     volumes:
       - /home/nik/git/ComfyUI-Nvidia-Docker/userscripts_dir:/userscripts_dir
-      - ${HARBOR_COMFYUI_BASEDIR}:/basedir
-      - ${HARBOR_COMFYUI_WORKSPACE}:/comfy/mnt
+      - /home/nik/data/run:/comfy/mnt
+      - /home/nik/data/basedir:/basedir
+      - /usr/lib/wsl:/usr/lib/wsl
     networks:
       - harbor-network
     deploy:
