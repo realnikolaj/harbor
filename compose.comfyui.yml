@@ -4,7 +4,7 @@ services:
       - ./.env
       - ./comfyui/override.env
     container_name: ${HARBOR_CONTAINER_PREFIX}.mmartial-comfyui
-    image: mmartial/comfyui-nvidia-docker:latest #ghcr.io/ai-dock/comfyui:${HARBOR_COMFYUI_VERSION}
+    image: mmartial/comfyui-nvidia-docker:${HARBOR_COMFYUI_VERSION}
     environment:
       # Ports
       - COMFYUI_PORT_HOST=${HARBOR_COMFYUI_HOST_PORT}
@@ -15,17 +15,16 @@ services:
       - BASE_DIRECTORY=/basedir
       - WORKSPACE=/comfy/mnt
       - SECURITY_LEVEL=weak
-      - WEB_ENABLE_AUTH=${HARBOR_COMFYUI_AUTH}
-      - WEB_USER=${HARBOR_COMFYUI_USER}
-      - WEB_PASSWORD=${HARBOR_COMFYUI_PASSWORD}
-      - WEB_TOKEN=${HARBOR_COMFYUI_PASSWORD}
-      - HF_TOKEN=${HARBOR_HF_TOKEN}
-      - CIVITAI_TOKEN=${HARBOR_CIVITAI_TOKEN}
-        # - COMFYUI_ARGS=${HARBOR_COMFYUI_ARGS}
-      - COMFY_CMDLINE_EXTRA=${HARBOR_COMFYUI_ARGS}
-      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=all
+      - COMFY_CMDLINE_EXTRA=${HARBOR_COMFYUI_ARGS}  # --disable-api-nodes --fast fp16_accumulation --normalvram --reserve-vram 1 --fp16-vae --cuda-malloc
+      - USE_SOCAT=false # Have ComfyUI listen on 127.0.0.1:8181 and use socat to expose the service on 0.0.0.0:8188 (Default: false)
+      - FORCE_CHOWN=true # Force change directory ownership as the comfy user during script startup (Default: false)
+      - USE_PIPUPGRADE=true # Upgrade ComfyUI and other Python packages to the latest version during startup (Default: true)
+      - DISABLE_UPGRADES=false # Disable upgrades when starting the container (also disables USE_PIPUPGRADE) (Default: false)
+      - PREINSTALL_TORCH=true # Automatically install/upgrade torch. (Default: true)
+      # - PREINSTALL_TORCH_CMD=${HARBOR_COMFYUI_PREINSTALL_TORCH_CMD}
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib # Required for Windows Subsystem for Linux 2
     ports:
       - ${HARBOR_COMFYUI_HOST_PORT}:8188
     volumes:
@@ -35,13 +34,13 @@ services:
       - /usr/lib/wsl:/usr/lib/wsl
     networks:
       - harbor-network
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities:
-                - gpu
-                - compute
-                - utility
+        #    deploy:
+        #      resources:
+        #        reservations:
+        #          devices:
+        #            - driver: nvidia
+        #              count: all
+        #              capabilities:
+        #                - gpu
+        #                - compute
+        #                - utility
