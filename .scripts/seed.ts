@@ -6,7 +6,7 @@ import * as toml from 'jsr:@std/toml';
 import * as path from 'jsr:@std/path';
 import * as collections from "jsr:@std/collections/deep-merge";
 
-const VERSION = "0.3.19";
+const VERSION = "0.3.20";
 
 type ValueSeed = {
   // Path relative to the project root
@@ -25,6 +25,13 @@ const targets: ValueSeed[] = [{
       },
     },
   },
+}, {
+  target: 'boost/pyproject.toml',
+  value: {
+    project: {
+      version: VERSION,
+    }
+  }
 }, {
   target: 'package.json',
   value: {
