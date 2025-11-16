@@ -12,4 +12,5 @@ services:
       - ./hfdownloader/override.env
     volumes:
       - ${HARBOR_HF_CACHE}:/app/hf
+      - ${HARBOR_COMFYUI_BASEDIR}:/basedir
       - ${HARBOR_LLAMACPP_CACHE}:/app/llama.cpp

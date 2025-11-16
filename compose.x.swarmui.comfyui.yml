@@ -1,0 +1,8 @@
+services:
+  swarmui:
+    depends_on:
+      - comfyui
+    environment:      # Auto-configure ComfyUI backend when both services run
+      - SWARM_COMFY_BACKEND=true
+      - SWARM_COMFY_HOST=${HARBOR_CONTAINER_PREFIX}.comfyui
+      - SWARM_COMFY_PORT=${HARBOR_COMFYUI_HOST_PORT}

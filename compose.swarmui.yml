@@ -1,0 +1,34 @@
+services:
+  swarmui:
+    env_file:
+      - ./.env
+      - ./swarmui/override.env
+    container_name: ${HARBOR_CONTAINER_PREFIX}.swarmui-open
+    image: swarmui:${HARBOR_SWARMUI_VERSION}
+    cap_drop:
+      - ALL
+    build:
+      context: ./swarmui
+      args:
+        UID: ${HOST_UID:-1000}
+      dockerfile: launchtools/OpenDockerfile.docker 
+    user: ${HOST_UID:-1000}:${HOST_GID:-1000}
+    volumes:
+      - ${HARBOR_HOME_VOLUME}/swarmui:/SwarmUI
+      - ${HARBOR_COMFYUI_BASEDIR}/models:/basedir/models 
+      # WSL2 support
+      - /usr/lib/wsl:/usr/lib/wsl
+    ports:
+      - ${HARBOR_SWARMUI_HOST_PORT}:7801
+    networks:
+      - harbor-network
+        #deploy:
+        #  resources:
+        #    reservations:
+        #      devices:
+        #        - driver: nvidia
+        #          count: all
+        #          capabilities:
+        #              - gpu
+        #              - compute
+        #              - utility
