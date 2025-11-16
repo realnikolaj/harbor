@@ -12,7 +12,6 @@ services:
       # Env settings
       - WANTED_UID=1000
       - WANTED_GID=1000
-      - XFORMERS_MORE_DETAILS=1
       - SECURITY_LEVEL=weak
       - BASE_DIRECTORY=/basedir
       - WORKSPACE=/comfy/mnt
@@ -20,8 +19,8 @@ services:
       - NVIDIA_DRIVER_CAPABILITIES=all
       - COMFY_CMDLINE_EXTRA=${HARBOR_COMFYUI_ARGS}  # --disable-api-nodes --fast fp16_accumulation --normalvram --reserve-vram 1 --fp16-vae --cuda-malloc
       - USE_SOCAT=false # Have ComfyUI listen on 127.0.0.1:8181 and use socat to expose the service on 0.0.0.0:8188 (Default: false)
-      - FORCE_CHOWN=false # Force change directory ownership as the comfy user during script startup (Default: false)
-      - USE_PIPUPGRADE=true  # Upgrade ComfyUI and other Python packages to the latest version during startup (Default: true)
+      - FORCE_CHOWN=true  # Force change directory ownership as the comfy user during script startup (Default: false)
+      - USE_PIPUPGRADE=true # Upgrade ComfyUI and other Python packages to the latest version during startup (Default: true)
       - DISABLE_UPGRADES=false # Disable upgrades when starting the container (also disables USE_PIPUPGRADE) (Default: false)
       - PREINSTALL_TORCH=true # Automatically install/upgrade torch. (Default: true)
       - PREINSTALL_TORCH_CMD=${HARBOR_COMFYUI_PREINSTALL_TORCH_CMD}
@@ -33,15 +32,16 @@ services:
       - /home/nik/data/run:/comfy/mnt
       - /home/nik/data/basedir:/basedir
       - /usr/lib/wsl:/usr/lib/wsl
+      - /home/nik/.harbor/swarmui/src/BuiltinExtensions/ComfyUIBackend/ExtraNodes:/SwarmUI/src/BuiltinExtensions/ComfyUIBackend/ExtraNodes
     networks:
       - harbor-network
-        #  deploy:
-        #    resources:
-        #      reservations:
-        #        devices:
-        #          - driver: nvidia
-        #            count: all
-        #            capabilities:
-        #              - gpu
-        #              - compute
-        #              - utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+                - compute
+                - utility
