@@ -33,6 +33,7 @@ services:
       - /home/nik/data/basedir:/basedir
       - /usr/lib/wsl:/usr/lib/wsl
       - /home/nik/models/:/models
+      - /home/nik/krita-models:/krita-models
     networks:
       - harbor-network
     deploy:
