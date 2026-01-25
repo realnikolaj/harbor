@@ -117,3 +117,5 @@ __harbor.yml
 
 # Parcel
 .parcel-cache
+*swarmui/
+.gitignore
