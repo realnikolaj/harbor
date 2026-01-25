@@ -3,40 +3,46 @@ services:
     env_file:
       - ./.env
       - ./comfyui/override.env
-    container_name: ${HARBOR_CONTAINER_PREFIX}.comfyui
-    image: ghcr.io/ai-dock/comfyui:${HARBOR_COMFYUI_VERSION}
+    container_name: ${HARBOR_CONTAINER_PREFIX}.mmartial-comfyui
+    image: ${HARBOR_COMFYUI_VERSION}
     environment:
-      # Auto-update - should be done with "harbor comfyui version" and
-      # docker image pinning
-      # - AUTO_UPDATE=false
-      # Should not establish tunnels by default, "harbor tunnel"
-      # should be used instead
-      - CF_QUICK_TUNNELS=false
-      # Ensure that workspace is synced automatically
-      # - WORKSPACE_SYNC=true
-      - WORKSPACE=/workspace
-
       # Ports
       - COMFYUI_PORT_HOST=${HARBOR_COMFYUI_HOST_PORT}
-      - SERVICEPORTAL_PORT_HOST=${HARBOR_COMFYUI_PORTAL_HOST_PORT}
-      - SYNCTHING_UI_PORT_HOST=${HARBOR_COMFYUI_SYNCTHING_HOST_PORT}
 
       # Env settings
-      - WEB_ENABLE_AUTH=${HARBOR_COMFYUI_AUTH}
-      - WEB_USER=${HARBOR_COMFYUI_USER}
-      - WEB_PASSWORD=${HARBOR_COMFYUI_PASSWORD}
-      - WEB_TOKEN=${HARBOR_COMFYUI_PASSWORD}
-      - HF_TOKEN=${HARBOR_HF_TOKEN}
-      - CIVITAI_TOKEN=${HARBOR_CIVITAI_TOKEN}
-      - COMFYUI_ARGS=${HARBOR_COMFYUI_ARGS}
-      - PROVISIONING_SCRIPT=${HARBOR_COMFYUI_PROVISIONING}
+      - WANTED_UID=1000
+      - WANTED_GID=1000
+      - NUNCHAKU_INSTALL_MODE=FAST
+      - SECURITY_LEVEL=weak
+      - BASE_DIRECTORY=/basedir
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - COMFY_CMDLINE_EXTRA=${HARBOR_COMFYUI_ARGS} 
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib # Required for Windows Subsystem for Linux 2
+      - DISABLE_UPGRADES=${HARBOR_COMFYUI_DISABLE_UPGRADES:-}
+      - USE_UV=${HARBOR_COMFYUI_USE_UV:-true}
+      - USE_PIPUGRADE=${HARBOR_COMFYUI_USE_PIPUGRAPDE:-false}
+      - UV_TORCH_BACKEND=${HARBOR_COMFYUI_UV_TORCH_BACKEND:-cu130}
+      - PREINSTALL_TORCH=${HARBOR_COMFYUI_PREINSTALL_TORCH:-false}
+      - PREINSTALL_TORCH_CMD=${HARBOR_COMFYUI_PREINSTALL_TORCH_CMD:-}
     ports:
-      - ${HARBOR_COMFYUI_HOST_PORT}:${HARBOR_COMFYUI_HOST_PORT}
-      - ${HARBOR_COMFYUI_PORTAL_HOST_PORT}:${HARBOR_COMFYUI_PORTAL_HOST_PORT}
-      - ${HARBOR_COMFYUI_SYNCTHING_HOST_PORT}:${HARBOR_COMFYUI_SYNCTHING_HOST_PORT}
+      - ${HARBOR_COMFYUI_HOST_PORT}:8188
     volumes:
-      - ${HARBOR_COMFYUI_WORKSPACE}:/workspace
-      - ./comfyui/packages:/opt/comfyui-packages
+      - /home/nik/git/ComfyUI-Nvidia-Docker/userscripts_dir:/userscripts_dir
+      - /home/nik/data/run:/comfy/mnt
+      - /home/nik/data/basedir:/basedir
+      - /usr/lib/wsl:/usr/lib/wsl
+      - /home/nik/models/:/models
+      - /home/nik/krita-models:/krita-models
     networks:
       - harbor-network
-
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+                - compute
+                - utility
