@@ -113,4 +113,5 @@ __harbor.yml
 .pkgx
 
 # Parcel
-.parcel-cache
+.parcel-cacheswarmui/
+*swarmui/
