@@ -65,13 +65,24 @@ async function waitForModel(modelName: string) {
     }
   );
 }
-
-async function setupModel(modelId: string, modelType: string) {
+async function setupModel(modelId: string) {
   if (!modelId) return;
-
+  
+  // Download if needed
   await fetch(`${SPEACHES_URL}/v1/models/${modelId}`, { method: 'POST' });
+  
+  // Explicitly load into GPU memory
+  await fetch(`${SPEACHES_URL}/api/ps/${encodeURIComponent(modelId)}`, { method: 'POST' });
+  
   await waitForModel(modelId);
 }
+
+//async function setupModel(modelId: string, modelType: string) {
+//  if (!modelId) return;
+//
+//  await fetch(`${SPEACHES_URL}/v1/models/${modelId}`, { method: 'POST' });
+//  await waitForModel(modelId);
+//}
 
 async function main() {
   await waitStarted();

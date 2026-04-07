@@ -1,0 +1,30 @@
+services:
+  smartgallery:
+    container_name: ${HARBOR_CONTAINER_PREFIX}.smartgallery
+    image: mmartial/smart-comfyui-gallery:latest
+    env_file:
+      - ./.env
+    ports:
+      - ${HARBOR_SMARTGALLERY_HOST_PORT:-8189}:8189
+    volumes:
+      # ComfyUI output/input folders — these must match the basedir paths
+      # your ComfyUI container writes to on the HOST
+      - /home/nik/data/basedir/output:/mnt/output
+      - /home/nik/data/basedir/input:/mnt/input
+      # Persistent SmartGallery database/cache
+      - /home/nik/data/SmartGallery:/mnt/SmartGallery
+    environment:
+      # Container-internal paths (DO NOT CHANGE)
+      - BASE_OUTPUT_PATH=/mnt/output
+      - BASE_INPUT_PATH=/mnt/input
+      - BASE_SMARTGALLERY_PATH=/mnt/SmartGallery
+      # Match the UID/GID used by the ComfyUI container
+      - WANTED_UID=1000
+      - WANTED_GID=1000
+    networks:
+      - harbor-network
+
+networks:
+  harbor-network:
+    external: true
+    name: harbor_harbor-network

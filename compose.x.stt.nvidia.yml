@@ -1,6 +1,9 @@
 services:
   stt:
-    image: fedirz/faster-whisper-server:${HARBOR_STT_VERSION}-cuda
+    image: voicedaemon-stt:latest
+    build:
+      context: /home/nik/git/voicedaemon/stt-server
+      dockerfile: Dockerfile
     deploy:
       resources:
         reservations:

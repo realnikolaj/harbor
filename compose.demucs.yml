@@ -1,0 +1,15 @@
+services:
+  demucs:
+    image: harbor-demucs:latest
+    build:
+      context: ./demucs
+      dockerfile: Dockerfile
+    container_name: ${HARBOR_CONTAINER_PREFIX}.demucs
+    env_file:
+      - ./.env
+      - ./demucs/override.env
+    volumes:
+      - ${HARBOR_DEMUCS_DATA:-/home/nik/data}:/data
+      - ${HARBOR_HF_CACHE}:/root/.cache/huggingface
+    networks:
+      - harbor-network

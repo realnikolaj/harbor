@@ -1,6 +1,6 @@
 services:
   speaches:
-    image: speaches:fix-partial-td #ghcr.io/speaches-ai/speaches:${HARBOR_SPEACHES_VERSION}-cpu
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
     container_name: ${HARBOR_CONTAINER_PREFIX}.speaches
     env_file:
       - ./.env
@@ -16,8 +16,6 @@ services:
       - harbor-network
 
   speaches-init:
-    # Same image as used for the routines
-    # for minimal overhead
     image: denoland/deno:distroless
     container_name: ${HARBOR_CONTAINER_PREFIX}.speaches-init
     depends_on:

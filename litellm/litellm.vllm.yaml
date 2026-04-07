@@ -1,6 +1,6 @@
 model_list:
   - model_name: vllm
     litellm_params:
-      model: openai/Qwen/Qwen3-4B
+      model: openai//root/.cache/huggingface/hub/models--Tesslate--OmniCoder-9B-GGUF/snapshots/c06117a99179f36962d782946970726b9fc9e533/omnicoder-9b-q6_k.gguf
       api_base: http://vllm:8000/v1
       api_key: sk-vllm
