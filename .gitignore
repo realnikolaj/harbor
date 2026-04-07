@@ -15,6 +15,8 @@ open-webui/config.json
 !open-webui/extras/
 !open-webui/start_webui.sh
 !open-webui/override.env
+# SwarmUI
+/swarmui/*
 
 # Ollama
 /ollama/ollama/
